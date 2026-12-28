@@ -46,7 +46,7 @@ _Contents:_
 
 ## Ceremony progress
 
-The file to contribute to is the one of the last row. **The next contribution is 0017.**
+The file to contribute to is the one of the last row. **The next contribution is 0018.**
 
 | ID | Participant | Public key | Attestation | File |
 |:-:|-|-|-|-|
@@ -67,6 +67,7 @@ The file to contribute to is the one of the last row. **The next contribution is
 | 0014 | Mahdi Sedaghat | [SSH ECDSA-P384 EGBjFq4E](https://github.com/mahdi-mysten.keys) | [0014_mahdi_sedaghat](./0014_mahdi_sedaghat/README.md) | `pot28_bls12381_0014.ptau` |
 | 0015 | Cliff Syner | [SSH ED25519 +gQNsJ/l](https://api.github.com/users/alpinevm/ssh_signing_keys) | [0015_cliff_syner](./0015_cliff_syner/README.md) | `pot28_bls12381_0015.ptau` |
 | 0016 | Oleksandr Kurbatov | [SSH ED25519 g7t/xmNq](https://github.com/mjthatch.keys) | [0016_oleksandr_kurbatov](./0016_oleksandr_kurbatov/README.md) | `pot28_bls12381_0016.ptau` |
+| 0017 | Gaylord Warner | [SSH ED25519 au0nQj32](https://github.com/guelowrd.keys) | [0017_gaylord_warner](./0017_gaylord_warner/README.md) | `pot28_bls12381_0017.ptau` |
 
 
 The folder of each contribution has the attestation of its participant, the hashes of the
