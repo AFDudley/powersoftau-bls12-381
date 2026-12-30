@@ -46,7 +46,7 @@ _Contents:_
 
 ## Ceremony progress
 
-The file to contribute to is the one of the last row. **The next contribution is 0019.**
+The file to contribute to is the one of the last row. **The next contribution is 0020.**
 
 | ID | Participant | Public key | Attestation | File |
 |:-:|-|-|-|-|
@@ -69,6 +69,7 @@ The file to contribute to is the one of the last row. **The next contribution is
 | 0016 | Oleksandr Kurbatov | [SSH ED25519 g7t/xmNq](https://github.com/mjthatch.keys) | [0016_oleksandr_kurbatov](./0016_oleksandr_kurbatov/README.md) | `pot28_bls12381_0016.ptau` |
 | 0017 | Gaylord Warner | [SSH ED25519 au0nQj32](https://github.com/guelowrd.keys) | [0017_gaylord_warner](./0017_gaylord_warner/README.md) | `pot28_bls12381_0017.ptau` |
 | 0018 | Furkan Sevim | [SSH ED25519 1vM6nsdN](https://github.com/black-fs.keys) | [0018_black-fs](./0018_black-fs/README.md) | `pot28_bls12381_0018.ptau` |
+| 0019 | Olaf van Wijk | [SSH ED25519 Yuk4fA6W](https://github.com/ovanwijk.keys) | [0019_olaf_van_wijk](./0019_olaf_van_wijk/README.md) | `pot28_bls12381_0019.ptau` |
 
 The folder of each contribution has the attestation of its participant, the hashes of the
 contribution and the log of its verification.
