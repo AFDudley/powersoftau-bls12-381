@@ -39,7 +39,7 @@ _Contents:_
 |-|-|
 | Curve | BLS12-381 |
 | Power | 28: 2^29 − 1 powers of tau in G1 and 2^28 in G2 |
-| Software | [snarkjs](https://github.com/iden3/snarkjs) 0.8.0 or later. A contribution can also be made with [ptau-native](https://github.com/0xPolygonHermez/ptau-bls12-381-contribute), which writes the same file |
+| Software | [snarkjs](https://github.com/iden3/snarkjs) 0.8.0 or later. A contribution can also be made with [ptau-native](https://github.com/0xPolygonHermez/ptau-bls12-381-contribute) or [snarkrs](https://github.com/zemse/snarkrs), which write the same file |
 | File format | `.ptau`, the powers of tau format of snarkjs |
 | Size of each file | 154.6 GB |
 | Hashes | BLAKE2b-512, the hash that `b2sum` calculates |
@@ -114,13 +114,13 @@ In the commands below, `NNNN` is the number of the last contribution in the
   slot, the coordinator gives you the instructions to download the file and to upload
   your result.
 - **Disk:** 320 GB free. The file you download and the file you produce are 154.6 GB each.
-- **A program for the contribution.** There are two, and you choose one in
-  [step 1](#1-install-the-program). Both write the same new file, with the same hashes:
+- **A program for the contribution.** There are three, and you choose one in
+  [step 1](#1-install-the-program). All write the same new file, with the same hashes:
 
-  | | Option 1: snarkjs | Option 2: ptau-native |
-  |-|-|-|
-  | Runs on | any machine that runs Node.js | Linux x86-64, with or without an NVIDIA GPU; macOS, on the CPU |
-  | Time of the contribution | from half a day to several days | 11 minutes with a GPU, about 3 hours without |
+  | | Option 1: snarkjs | Option 2: ptau-native | Option 3: snarkrs |
+  |-|-|-|-|
+  | Runs on | any machine that runs Node.js | Linux x86-64, with or without an NVIDIA GPU; macOS, on the CPU | macOS on Apple silicon, on the GPU (Metal) |
+  | Time of the contribution | from half a day to several days | 11 minutes with a GPU, about 3 hours without | 46 minutes on an M2 Max |
 
   The times of ptau-native were measured at the size of this ceremony on an Intel Core
   i9-14900K with an RTX 5090 ([details](./COORDINATOR.md#reference-timings)). The time of
@@ -136,9 +136,10 @@ use one, while it runs: neither program displays it or writes it to disk.
 
 ### 1. Install the program
 
-Install one of the two. ptau-native is much faster, with a GPU and on the CPU alone
-([times](#what-you-need)). Every other step is the same whichever you choose, except the
-command of [step 3](#3-run-your-contribution).
+Install one of the three. ptau-native is much faster, with a GPU and on the CPU alone
+([times](#what-you-need)). On Macs with Apple silicon, snarkrs can speed up the
+contribution by using both the CPU and GPU. Every other step is the same whichever you
+choose, except the command of [step 3](#3-run-your-contribution).
 
 #### Option 1: snarkjs
 
@@ -191,6 +192,28 @@ cargo build --release
 Go back to the folder where the ceremony file will be (`cd ..`). The program is
 `./ptau-bls12-381-contribute/target/release/ptau-native`.
 
+#### Option 3: snarkrs (Apple Metal)
+
+[snarkrs](https://github.com/zemse/snarkrs) is a native program that uses the GPU of a Mac
+with Apple silicon. Contribution 0020 of this ceremony was made with it. It has not been
+audited by a third party. It needs Rust 1.98 or later (<https://rustup.rs>).
+
+```bash
+git clone https://github.com/zemse/snarkrs.git
+cd snarkrs
+git checkout -q v0.3.2    # the version this ceremony uses
+git rev-parse HEAD        # write it down for your attestation
+```
+
+Build with Metal support:
+
+```bash
+cargo build --release --locked -p snarkrs --bin snarkrs --features metal
+```
+
+Go back to the folder where the ceremony file will be (`cd ..`). The program is
+`./snarkrs/target/release/snarkrs`.
+
 ### 2. Download the latest file
 
 Download `pot28_bls12381_NNNN.ptau` with the instructions that the coordinator gave you.
@@ -241,8 +264,13 @@ On macOS the command has no `ulimit` and no `--gpu`, and it needs `--allow-swap`
 time ./ptau-bls12-381-contribute/target/release/ptau-native powersoftau contribute pot28_bls12381_NNNN.ptau pot28_bls12381_MMMM.ptau --name="yourname" --allow-swap -v 2>&1 | tee contribute_MMMM.log
 ```
 
+With snarkrs (option 3):
 
-With either program:
+```bash
+time ./snarkrs/target/release/snarkrs powersoftau contribute pot28_bls12381_NNNN.ptau pot28_bls12381_MMMM.ptau --name="yourname" --backend metal -v 2>&1 | tee contribute_MMMM.log
+```
+
+With any of the programs:
 
 - `--name` is the name shown next to your contribution whenever someone verifies the
   file. Use letters, digits, `-` and `_` only.
@@ -260,7 +288,7 @@ With either program:
   shell and be visible in the list of processes.
 - `-v` prints the progress, in lines that start with `[DEBUG]`.
 - `time` prints how long the command ran, in the line `real` (in zsh, the figure before
-  `total`), once it has finished. Write it down for your attestation: neither program
+  `total`), once it has finished. Write it down for your attestation: no program
   prints it.
 
 While it runs, try your best to keep the machine away from surveillance and tampering.
